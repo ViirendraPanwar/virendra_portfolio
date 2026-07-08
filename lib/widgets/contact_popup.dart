@@ -131,8 +131,8 @@ class _ContactPopupState extends State<ContactPopup> {
                       child: _buildLeftSide(),
                     ),
                   Expanded(
-                    flex: 5,
-                    child: _buildRightSide(),
+                    flex: isMobile ? 1 : 5,
+                    child: _buildRightSide(isMobile),
                   ),
                 ],
               ),
@@ -286,9 +286,14 @@ class _ContactPopupState extends State<ContactPopup> {
     );
   }
 
-  Widget _buildRightSide() {
+  Widget _buildRightSide(bool isMobile) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(60, 80, 60, 60),
+      padding: EdgeInsets.fromLTRB(
+        isMobile ? 25 : 60,
+        isMobile ? 60 : 80,
+        isMobile ? 25 : 60,
+        isMobile ? 40 : 60,
+      ),
       decoration: const BoxDecoration(
         color: Color(0xFF14171C),
       ),
@@ -301,11 +306,11 @@ class _ContactPopupState extends State<ContactPopup> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           "Get In Touch",
                           style: TextStyle(
                             color: AppThemeData.primaryColor,
@@ -314,12 +319,12 @@ class _ContactPopupState extends State<ContactPopup> {
                             letterSpacing: 2,
                           ),
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         Text(
                           "Let's Discuss Your Next Project",
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 34,
+                            fontSize: isMobile ? 28 : 34,
                             fontWeight: FontWeight.bold,
                             height: 1.2,
                           ),
@@ -327,61 +332,81 @@ class _ContactPopupState extends State<ContactPopup> {
                       ],
                     ),
                   ),
-                  Container(
-                    width: 12,
-                    height: 12,
-                    decoration: const BoxDecoration(
-                      color: AppThemeData.primaryColor,
-                      shape: BoxShape.circle,
+                  if (!isMobile)
+                    Container(
+                      width: 12,
+                      height: 12,
+                      decoration: const BoxDecoration(
+                        color: AppThemeData.primaryColor,
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                  ),
                 ],
               ),
               const SizedBox(height: 18),
-              const Text(
+              Text(
                 "Have an app idea, freelance opportunity, or business inquiry? Fill out the form below and I'll get back to you as soon as possible.",
                 style: TextStyle(
                   color: Colors.white60,
-                  fontSize: 15,
+                  fontSize: isMobile ? 14 : 15,
                   height: 1.7,
                 ),
               ),
               const SizedBox(height: 45),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildInputLabel("Full Name", isRequired: true),
-                        const SizedBox(height: 10),
-                        _buildTextField(
-                          _nameController,
-                          "Enter your full name",
-                        ),
-                      ],
+              if (isMobile) ...[
+                _buildInputLabel("Full Name", isRequired: true),
+                const SizedBox(height: 10),
+                _buildTextField(
+                  _nameController,
+                  "Enter your full name",
+                ),
+                const SizedBox(height: 25),
+                _buildInputLabel(
+                  "Email Address",
+                  isRequired: true,
+                ),
+                const SizedBox(height: 10),
+                _buildTextField(
+                  _emailController,
+                  "example@gmail.com",
+                  isEmail: true,
+                ),
+              ] else
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildInputLabel("Full Name", isRequired: true),
+                          const SizedBox(height: 10),
+                          _buildTextField(
+                            _nameController,
+                            "Enter your full name",
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 25),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildInputLabel(
-                          "Email Address",
-                          isRequired: true,
-                        ),
-                        const SizedBox(height: 10),
-                        _buildTextField(
-                          _emailController,
-                          "example@gmail.com",
-                          isEmail: true,
-                        ),
-                      ],
+                    const SizedBox(width: 25),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildInputLabel(
+                            "Email Address",
+                            isRequired: true,
+                          ),
+                          const SizedBox(height: 10),
+                          _buildTextField(
+                            _emailController,
+                            "example@gmail.com",
+                            isEmail: true,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
               const SizedBox(height: 30),
               _buildInputLabel(
                 "Project Details",

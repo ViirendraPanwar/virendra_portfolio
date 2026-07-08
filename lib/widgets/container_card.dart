@@ -34,7 +34,6 @@ class ContainerCard {
               height: 1.5,
             ),
           ),
-          const Spacer(),
         ],
       ),
     );
@@ -83,7 +82,6 @@ class ContainerCard {
           _InfoRow(
               icon: Icons.calendar_today,
               text: values.length > 2 ? values[2] : ''),
-          const Spacer(),
         ],
       ),
     );
@@ -170,7 +168,6 @@ class ContainerCard {
                 .map((tech) => _TechChip(label: tech))
                 .toList(),
           ),
-          const Spacer(),
           const SizedBox(height: 20),
           isButtonEnabled
               ? Row(
@@ -272,7 +269,6 @@ class _ModernCardState extends State<_ModernCard> {
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.all(24),
             width: double.infinity,
-            constraints: const BoxConstraints(minHeight: double.infinity),
             decoration: BoxDecoration(
               color: AppThemeData.cardGrey,
               borderRadius: BorderRadius.circular(20),

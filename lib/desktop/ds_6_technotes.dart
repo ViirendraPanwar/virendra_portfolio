@@ -16,7 +16,7 @@ class DS6TechNotes extends StatelessWidget {
       width: double.infinity,
       color: Colors.transparent,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 80.0),
+        padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
